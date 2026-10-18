@@ -1,6 +1,4 @@
-# LagFuse 🔗⏱️
-
-**Output-Observability-Guided Lag-Bin Aggregation without Pair Materialization**
+# LagFuse: Output-Observability-Guided Lag-Bin Aggregation without Pair Materialization
 
 ## 🌟 Key contributions
 
