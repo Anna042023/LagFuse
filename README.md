@@ -2,8 +2,6 @@
 
 **Output-Observability-Guided Lag-Bin Aggregation without Pair Materialization**
 
-This repository preserves the **original experiment scripts and recorded CSV inputs/results** supplied with the LagFuse research artifact. It is a curated source-and-data subset, **not** a substitute implementation of the native DuckDB operator described in the paper. The original experiment implementation is preserved, with only a few filename literals updated where necessary to match renamed CSV files.
-
 ## 🌟 Key contributions
 
 1. **🔍 Output-observability certificate.** A specialized lag-bin aggregation is sound only when each key-local measurement/bin has a contiguous event-partner interval, bound output expressions do not observe individual event identities, and the supported aggregate can process repeated values in constant time.
@@ -15,8 +13,6 @@ This repository preserves the **original experiment scripts and recorded CSV inp
 ```text
 LagFuse/
 ├── 📖 README.md
-├── 🧾 LICENSE_NOTICE.md
-├── 🔎 PROVENANCE.json
 ├── 🐍 requirements.txt
 ├── 🎨 requirements-visualization.txt
 ├── 📂 data/
@@ -46,26 +42,6 @@ LagFuse/
 │       └── 🐍 verify_build.py
 └── 📋 docs/
     └── source_manifest.tsv                # Original → current path and SHA-256
-```
-
-**Preservation policy:** All **7 original Python source files, 1 original C++ source file, and 7 CSV files** from the supplied archive are retained. The seven CSVs and the C++ source are byte-for-byte identical; five Python scripts have only filename-literal changes required by the new names. No algorithm or experiment implementation was replaced. See [`docs/source_manifest.tsv`](docs/source_manifest.tsv) to verify hashes and locate original paths.
-
-## 🧰 Requirements
-
-- Python **3.9+**, pip
-- C++17 compiler (e.g. **g++**) for the standalone multibin benchmark
-- `numpy`, `pandas`, `matplotlib` for the structural analysis and figures
-- Optional: `PyMuPDF`, `lxml`, Inkscape and Linux Libertine for some historical figure utilities
-
-```bash
-# Run in the extracted LagFuse/ repository root.
-python -m pip install -r requirements.txt
-```
-
-For the optional archived figure utilities:
-
-```bash
-python -m pip install -r requirements-visualization.txt
 ```
 
 ## 🚀 Running the original code
@@ -119,12 +95,6 @@ This produces `multibin_sensitivity.pdf` locally; the output is ignored by Git. 
 | `experiments/multibin_sweep/benchmark/multibin_sweep.csv` | Recorded group × bin mechanism results |
 | `experiments/trace_analysis/` | Previously saved storage and route-cost CSVs; no replay runner for those native experiments is present in the supplied archive |
 
-The Python census and standalone C++ test can be run from the code included here. **The complete DuckDB native optimizer rewrite, physical operator, full 503-case validation harness, and complete DBMS timing/replay infrastructure are not present in the source ZIP**, so those portions of the paper cannot be reproduced solely from this repository. No substitute native implementation has been invented or inserted.
-
 ## 🧹 Excluded from this GitHub export
 
 Paper PDFs and manuscript source (`.tex`, `.bib`, `tex_support/`), compiled figure PDFs, paper-build shell utilities, original layout metadata/checksums referencing excluded files, and old paper-specific narrative README files were removed. Original experiment scripts, optional legacy figure-source scripts and CSV records were retained. The [`source_manifest.tsv`](docs/source_manifest.tsv) records original paths, renamed paths, and original/current checksums for every retained source/data item.
-
-## ⚖️ Licensing and publication
-
-See [`LICENSE_NOTICE.md`](LICENSE_NOTICE.md) for the restrictions attached to the supplied archive. In particular, the archive **does not grant an open-source redistribution license**, and upstream telemetry data may have separate terms. Confirm code/data publication rights and any double-blind review requirements before making the repository public. No license has been invented for this export.
