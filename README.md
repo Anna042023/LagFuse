@@ -91,4 +91,4 @@ This produces `multibin_sensitivity.pdf` locally. The output is ignored by Git. 
 | `experiments/structural_census/data/` | Normalized Alibaba-derived telemetry used by the census |
 | `experiments/structural_census/analysis/structural_census.csv` | Recorded 84-point structural census |
 | `experiments/multibin_sweep/benchmark/multibin_sweep.csv` | Recorded group × bin mechanism results |
-| `experiments/trace_analysis/` | Previously saved storage and route-cost CSVs; no replay runner for those native experiments is present in the supplied archive |
+| `experiments/trace_analysis/` | Previously saved storage and route-cost CSVs. No replay runner for those native experiments is present in the supplied archive |
