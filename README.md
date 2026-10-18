@@ -42,9 +42,9 @@ LagFuse/
     └── source_manifest.tsv                # Original → current path and SHA-256
 ```
 
-## 🚀 Running the original code
+## 🚀 Running the experiments
 
-### 🔍 1. Structural-work census (84 configurations)
+### 🔍 1. Structural-work census
 
 The original script reads normalized Alibaba `server_usage` telemetry and evaluates seven machine-set limits × six event-sampling strides × two event-key regimes. It reports structural proxy quantities; **these are not DuckDB execution timings**. From the repository root:
 
@@ -58,7 +58,7 @@ python experiments/structural_census/analysis/run_structural_census.py \
 
 Compare the generated CSV with the archived source data at `experiments/structural_census/analysis/structural_census.csv`. The PDF is created only when running the script and is not included in the repository archive.
 
-### ⏱️ 2. Group × lag-bin C++ benchmark (20 configurations)
+### ⏱️ 2. Group × lag-bin C++ benchmark
 
 The original C++17 runner executes a **standalone**, deterministic mechanism comparison, not the DuckDB 1.5.5 native operator. It uses 4,096 event rows and 4,096 measurement rows per configuration, five group counts (4–1,024) and four lag-bin counts (2–16), checks COUNT/SUM/SUMSQ equality and measures seven repeats per route.
 
