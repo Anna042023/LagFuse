@@ -1,0 +1,4 @@
+-r requirements.txt
+# Optional dependencies for archived PDF/figure utilities
+PyMuPDF>=1.22
+lxml>=4.9
