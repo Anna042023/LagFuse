@@ -4,7 +4,7 @@
 
 1. **🔍 Output-observability certificate.** A specialized lag-bin aggregation is sound only when each key-local measurement/bin has a contiguous event-partner interval, bound output expressions do not observe individual event identities, and the supported aggregate can process repeated values in constant time.
 2. **⚙️ Pair-free aggregation.** Instead of enumerating every matching event–measurement pair, two upper-bound searches determine its multiplicity κ. The certified route updates COUNT(*), SUM and sum of squares using κ, κx and κx² (with SQL null semantics handled separately by the native implementation). Unsupported SQL falls back to the regular DuckDB plan.
-3. **📈 Mechanism and route-cost evaluation.** The paper separates semantic legality from performance. It compares the specialized route with stock DuckDB and a matched Seek-Enumerate control, and examines overlap density, group fan-out, bin counts, and workload-dependent route choice. The existing scripts in this archive reproduce the **standalone group/bin mechanism sweep** and **untimed Alibaba structural-work census**; the complete native system is not packaged here.
+3. **📈 Mechanism and route-cost evaluation.** The paper separates semantic legality from performance. It compares the specialized route with stock DuckDB and a matched Seek-Enumerate control, and examines overlap density, group fan-out, bin counts, and workload-dependent route choice. The existing scripts in this archive reproduce the **standalone group/bin mechanism sweep** and **untimed Alibaba structural-work census**. The complete native system is not packaged here.
 
 ## 📁 Repository structure
 
@@ -46,7 +46,7 @@ LagFuse/
 
 ### 🔍 1. Structural-work census
 
-The original script reads normalized Alibaba `server_usage` telemetry and evaluates seven machine-set limits × six event-sampling strides × two event-key regimes. It reports structural proxy quantities; **these are not DuckDB execution timings**. From the repository root:
+The original script reads normalized Alibaba `server_usage` telemetry and evaluates seven machine-set limits × six event-sampling strides × two event-key regimes. It reports structural proxy quantities. **These are not DuckDB execution timings**. From the repository root:
 
 ```bash
 mkdir -p outputs
@@ -80,7 +80,7 @@ The original multibin plotting script is also preserved. It reads the archived s
 python experiments/multibin_sweep/benchmark/make_multibin_figure.py
 ```
 
-This produces `multibin_sensitivity.pdf` locally; the output is ignored by Git. Other original scripts under `scripts/` are retained for completeness, but **some rely on excluded manuscript PDFs, LaTeX builds, external fonts, unpublished B/C-paper inputs or absolute paths from the former archive**. They are historical utilities and are not part of a verified standalone reproduction pipeline. No figures or paper assets are distributed in this ZIP.
+This produces `multibin_sensitivity.pdf` locally. The output is ignored by Git. Other original scripts under `scripts/` are retained for completeness, but **some rely on excluded manuscript PDFs, LaTeX builds, external fonts, unpublished B/C-paper inputs or absolute paths from the former archive**. They are historical utilities and are not part of a verified standalone reproduction pipeline. No figures or paper assets are distributed in this ZIP.
 
 ## 📊 Data and evidence
 
