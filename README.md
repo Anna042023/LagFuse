@@ -92,7 +92,3 @@ This produces `multibin_sensitivity.pdf` locally; the output is ignored by Git. 
 | `experiments/structural_census/analysis/structural_census.csv` | Recorded 84-point structural census |
 | `experiments/multibin_sweep/benchmark/multibin_sweep.csv` | Recorded group × bin mechanism results |
 | `experiments/trace_analysis/` | Previously saved storage and route-cost CSVs; no replay runner for those native experiments is present in the supplied archive |
-
-## 🧹 Excluded from this GitHub export
-
-Paper PDFs and manuscript source (`.tex`, `.bib`, `tex_support/`), compiled figure PDFs, paper-build shell utilities, original layout metadata/checksums referencing excluded files, and old paper-specific narrative README files were removed. Original experiment scripts, optional legacy figure-source scripts and CSV records were retained. The [`source_manifest.tsv`](docs/source_manifest.tsv) records original paths, renamed paths, and original/current checksums for every retained source/data item.
